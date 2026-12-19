@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krusty Krab English Lesson — Countable, Uncountable, Some & Any (A1+)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful headers) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sponge: '#FFE81F',
+            ocean: '#00B4D8',
+            oceanDark: '#0077B6',
+            coral: '#FF6B6B',
+            sand: '#FFF8DC',
+            patty: '#E07A2E',
+            kelp: '#2EC4B6',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #00B4D8 0%, #48CAE4 45%, #0096C7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Floating Bikini Bottom Bubbles */
+    .bubbles-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -80px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+      50% { transform: translateY(-50vh) translateX(18px); opacity: 0.85; }
+      100% { transform: translateY(-115vh) translateX(-18px); opacity: 0; }
+    }
+
+    /* Playful card shadows */
+    .card-pop {
+      box-shadow: 0 6px 0 rgba(0, 119, 182, 0.25), 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+    .btn-pop {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-pop:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* Teacher tip panel reveal */
+    .teacher-tip-box {
+      border-left: 6px solid #FF6B6B;
+      background: #FFF5F5;
+    }
+
+    /* Reading highlight classes */
+    .hl-some { background: #FFE81F; padding: 1px 6px; border-radius: 6px; font-weight: 800; color: #5C4500; }
+    .hl-any { background: #FF6B6B; padding: 1px 6px; border-radius: 6px; font-weight: 800; color: #FFFFFF; }
+    .hl-count { background: #90E0EF; padding: 1px 6px; border-radius: 6px; font-weight: 700; color: #023E8A; border-bottom: 2px solid #0077B6; }
+    .hl-uncount { background: #C7F9CC; padding: 1px 6px; border-radius: 6px; font-weight: 700; color: #1B4332; border-bottom: 2px solid #2D6A4F; }
+
+    /* Custom scrollbar for horizontal stepper */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pop-in animation for stage transitions */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-active {
+      animation: fadeSlide 0.3s ease forwards;
+    }
+
+    /* Confetti burst emoji */
+    @keyframes popFloat {
+      0% { transform: scale(0.5) translateY(0); opacity: 1; }
+      100% { transform: scale(1.3) translateY(-60px); opacity: 0; }
+    }
+    .xp-toast {
+      animation: popFloat 0.9s ease forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+  <!-- Floating Bubbles Background -->
+  <div class="bubbles-bg" id="bubblesContainer"></div>
+
+  <!-- Toast Message Container (Replaces alert) -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-oceanDark/95 backdrop-blur-md border-b-4 border-sponge text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-sponge text-oceanDark flex items-center justify-center text-2xl font-display shadow border-2 border-white">
+          🧽
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl leading-none tracking-wide text-sponge">Krusty Krab English</h1>
+          <p class="text-[11px] sm:text-xs text-sky-100 font-semibold">A1+ • Countable / Uncountable • Some / Any</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: XP + Teacher Mode Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Krabby Patty XP -->
+        <div class="flex items-center gap-1.5 bg-white/15 border border-white/30 rounded-full px-3 py-1.5 text-sm font-bold">
+          <span>🍔</span>
+          <span id="xpCount" class="text-sponge font-display text-base">0</span>
+          <span class="hidden sm:inline text-xs text-sky-100">XP</span>
+        </div>
+
+        <!-- Global Teacher Mode Toggle -->
+        <button id="globalTeacherToggle" onclick="toggleGlobalTeacherMode()" class="btn-pop flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-white text-oceanDark border-2 border-sponge hover:bg-sponge transition">
+          <span>👩‍🏫</span>
+          <span id="teacherModeLabel">Teacher Tips: OFF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 9-Stage Horizontal Stepper -->
+    <div class="bg-ocean/80 border-t border-white/20">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 overflow-x-auto no-scrollbar flex items-center gap-1.5" id="stepperNav">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7">
+    <!-- Progress Bar -->
+    <div class="mb-5 flex items-center gap-3">
+      <div class="flex-1 bg-white/40 rounded-full h-3.5 overflow-hidden border border-white/60 shadow-inner">
+        <div id="progressBar" class="bg-sponge h-full rounded-full transition-all duration-500" style="width: 11%;"></div>
+      </div>
+      <span id="progressText" class="text-xs sm:text-sm font-display font-bold text-white drop-shadow whitespace-nowrap">Stage 1 / 9</span>
+    </div>
+
+    <!-- STAGE 1: WARM-UP -->
+    <section id="stage-1" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 1 • Warm-up (5–7 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Bikini Bottom Mood & Skills Check!</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Let's review our adjectives and prepositions before the Krusty Krab opens.</p>
+          </div>
+          <button onclick="toggleStageTip(1)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <!-- Teacher Tip Box -->
+        <div id="tip-1" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip (Anti-distraction)</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Micro-cycle:</strong> Do 2 character cards at a time, then ask the student to justify why ("Why is Squidward angry?").</li>
+            <li><strong>Avoid guessing:</strong> Don't just ask "Is it correct?" — ask the student to create 1 tiny sentence for the preposition phrases (<em>good at, excited about, scared of</em>).</li>
+          </ul>
+        </div>
+
+        <!-- Target Vocab Bank -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-ocean mb-6">
+          <p class="text-xs font-bold uppercase text-oceanDark tracking-wider mb-2">Target Vocabulary Bank</p>
+          <div class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-bold">
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">angry</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">bored</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">friendly</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">funny</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">happy</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">helpful</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">intelligent</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">kind</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">sad</span>
+            <span class="bg-sky-100 text-oceanDark px-2.5 py-1 rounded-lg">tired</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">good at</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">bad at</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">excited about</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">worried about</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">interested in</span>
+            <span class="bg-yellow-200 text-amber-900 px-2.5 py-1 rounded-lg">scared of</span>
+          </div>
+        </div>
+
+        <!-- Part A: Character Match Quiz -->
+        <h3 class="font-display text-xl text-oceanDark mb-3">Part A: Match the Character to Their Vibe!</h3>
+        <div id="warmupMatchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+        <!-- Part B: Personal Speaking Prompts -->
+        <h3 class="font-display text-xl text-oceanDark mb-3">Part B: Quick Speaking Check — What About YOU?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-4 border-2 border-kelp shadow-sm">
+            <div class="text-3xl mb-2">⚡</div>
+            <p class="font-bold text-slate-800 text-sm mb-2">Tell me 1 thing you are <span class="text-oceanDark bg-sky-100 px-1.5 rounded">good at</span> and 1 thing you are <span class="text-coral bg-red-100 px-1.5 rounded">bad at</span>.</p>
+            <p class="text-xs text-slate-500 italic">Example: "I'm good at gaming, but I'm bad at cooking."</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-patty shadow-sm">
+            <div class="text-3xl mb-2">🎉</div>
+            <p class="font-bold text-slate-800 text-sm mb-2">What are you <span class="text-amber-700 bg-yellow-100 px-1.5 rounded">excited about</span> or <span class="text-oceanDark bg-sky-100 px-1.5 rounded">interested in</span> right now?</p>
+            <p class="text-xs text-slate-500 italic">Example: "I'm excited about the weekend!"</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-coral shadow-sm">
+            <div class="text-3xl mb-2">👻</div>
+            <p class="font-bold text-slate-800 text-sm mb-2">What are you <span class="text-coral bg-red-100 px-1.5 rounded">scared of</span> or <span class="text-purple-700 bg-purple-100 px-1.5 rounded">worried about</span>?</p>
+            <p class="text-xs text-slate-500 italic">Example: "I'm scared of spiders."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: LEAD-IN -->
+    <section id="stage-2" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 2 • Lead-in (3–4 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Emergency at the Krusty Krab! 🚨</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Mr. Krabs is worried! The lunch rush starts in 10 minutes. Look inside the fridge and solve the mystery!</p>
+          </div>
+          <button onclick="toggleStageTip(2)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-2" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip</p>
+          <p>Don't explain the grammar rule yet! Let the student feel the difference between "1, 2, 3..." items and liquid/mass items visually. Ask: <em>"Can you hold ONE water in your hand?"</em></p>
+        </div>
+
+        <!-- Visual Fridge Banner -->
+        <div class="bg-sky-100 border-4 border-ocean rounded-3xl p-5 mb-6 text-center">
+          <p class="font-display text-lg text-oceanDark mb-3">🦀 "SpongeBob!! What's in the fridge?!"</p>
+          <div class="flex flex-wrap justify-center gap-3 text-4xl sm:text-5xl bg-white/80 rounded-2xl p-4 border-2 border-white">
+            <span title="3 tomatoes">🍅🍅🍅</span>
+            <span title="1 bun">🍔</span>
+            <span title="cheese">🧀</span>
+            <span title="ketchup">🧴</span>
+            <span title="water">💧</span>
+            <span title="pickles">🥒🥒</span>
+            <span title="money">💵</span>
+          </div>
+        </div>
+
+        <!-- 3 Mystery Polls -->
+        <div id="leadInQuestions" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: PRE-READING -->
+    <section id="stage-3" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 3 • Pre-reading (5 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Kitchen Vocab & Container Match!</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Tap a word on the left, then tap its matching picture & meaning on the right.</p>
+          </div>
+          <button onclick="toggleStageTip(3)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-3" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip</p>
+          <p>Highlight <strong>containers</strong> (<em>a jar of pickles, a bottle of water</em>) right here — it makes the upcoming Uncountable grammar rule super easy to understand for A1+ teens!</p>
+        </div>
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-bold text-oceanDark">Matched: <span id="matchScore">0</span> / 8</span>
+          <button onclick="initVocabMatch()" class="text-xs font-bold text-oceanDark bg-white px-3 py-1 rounded-lg border border-ocean hover:bg-sky-50">↻ Reset</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="matchWordsCol" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="matchDefsCol" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: READING -->
+    <section id="stage-4" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 4 • Reading (5 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Story: Chaos in the Kitchen!</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Read the dialogue with expression! Then click the toggle to spot the grammar patterns.</p>
+          </div>
+          <button onclick="toggleStageTip(4)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-4" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip</p>
+          <p>Read it as a funny mini-play (you take Mr. Krabs/Squidward, student takes SpongeBob). After reading once, turn on <strong>Highlight Grammar</strong> and ask: <em>"What do you notice about the yellow vs. red words?"</em></p>
+        </div>
+
+        <!-- Highlight Toggle Controls -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 bg-white p-3 rounded-2xl border-2 border-ocean">
+          <button id="hlToggleBtn" onclick="toggleReadingHighlights()" class="btn-pop bg-ocean text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl">
+            ✨ Highlight Grammar: OFF
+          </button>
+          <div class="flex flex-wrap gap-2 text-xs font-bold ml-auto">
+            <span class="hl-some">some</span>
+            <span class="hl-any">any</span>
+            <span class="hl-count">countable</span>
+            <span class="hl-uncount">uncountable</span>
+          </div>
+        </div>
+
+        <!-- Dialogue Box -->
+        <div id="readingText" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 space-y-4 text-sm sm:text-base leading-relaxed">
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🦀</span>
+            <div>
+              <p class="font-display font-bold text-coral">Mr. Krabs:</p>
+              <p>SpongeBob! Bubble Bass is here, and he is very angry! He wants ten Krabby Patties right now! Do we have <span data-hl="any">any</span> <span data-hl="count">buns</span>?</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🧽</span>
+            <div>
+              <p class="font-display font-bold text-amber-600">SpongeBob:</p>
+              <p>I'm ready, Mr. Krabs! We have <span data-hl="some">some</span> <span data-hl="count">buns</span> and <span data-hl="some">some</span> <span data-hl="count">tomatoes</span>. Oh, wait... we don't have <span data-hl="any">any</span> <span data-hl="uncount">cheese</span>!</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🐙</span>
+            <div>
+              <p class="font-display font-bold text-oceanDark">Squidward:</p>
+              <p>Oh great. I'm tired and bored. Do we have <span data-hl="any">any</span> <span data-hl="uncount">ketchup</span> or <span data-hl="any">any</span> <span data-hl="count">pickles</span>?</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🧽</span>
+            <div>
+              <p class="font-display font-bold text-amber-600">SpongeBob:</p>
+              <p>We have a big jar of <span data-hl="count">pickles</span>, and we have <span data-hl="some">some</span> <span data-hl="uncount">secret sauce</span>! But there isn't <span data-hl="any">any</span> <span data-hl="uncount">water</span> in the kitchen, only a bottle of kelp juice.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🦀</span>
+            <div>
+              <p class="font-display font-bold text-coral">Mr. Krabs:</p>
+              <p>No <span data-hl="uncount">cheese</span>?! I'm worried about my <span data-hl="uncount">money</span>! Squidward, go ask Bubble Bass: "Would you like <span data-hl="some">some</span> fries and <span data-hl="some">some</span> kelp juice while you wait?"</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="text-3xl shrink-0">🐙</span>
+            <div>
+              <p class="font-display font-bold text-oceanDark">Squidward:</p>
+              <p>Fine... Can I have <span data-hl="some">some</span> <span data-hl="uncount">coffee</span> first? I'm not excited about this shift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: POST-READING -->
+    <section id="stage-5" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 5 • Post-reading (5 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Check the Clues! (No Guessing!)</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Answer True, False, or Doesn't Say — and check who said what.</p>
+          </div>
+          <button onclick="toggleStageTip(5)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-5" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip (Anti-guessing)</p>
+          <p>When a student picks True or False, always follow up with: <em>"Prove it! Which line in the story tells us that?"</em></p>
+        </div>
+
+        <h3 class="font-display text-xl text-oceanDark mb-3">Part A: True / False / Doesn't Say</h3>
+        <div id="postReadingTF" class="space-y-3 mb-7"></div>
+
+        <h3 class="font-display text-xl text-oceanDark mb-3">Part B: Who Said It?</h3>
+        <div id="whoSaidIt" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: GRAMMAR -->
+    <section id="stage-6" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 6 • Grammar (5–7 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">The Secret Formula Cheat-Sheet! 📜</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Tap any card to see the golden rule and examples from Bikini Bottom.</p>
+          </div>
+          <button onclick="toggleStageTip(6)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-6" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip (CCQs)</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Ask: <em>"Can I say 'two waters'?"</em> (No, water is uncountable — say 'two bottles of water'!)</li>
+            <li>Trap Alert: Point out the <strong>Polite Offer / Request</strong> rule for <em>some</em> in questions — teens love knowing the "secret exception"!</li>
+          </ul>
+        </div>
+
+        <!-- 2x2 Interactive Grammar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Countable -->
+          <div class="bg-sky-50 rounded-3xl p-5 border-4 border-ocean">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-xl text-oceanDark">1. Countable Nouns ✅</h3>
+              <span class="text-2xl">🍅🍅</span>
+            </div>
+            <p class="text-sm font-bold text-slate-700 mb-3">Things you can count: <strong>1, 2, 3...</strong></p>
+            <ul class="text-sm space-y-1.5 text-slate-700">
+              <li>• Singular: uses <span class="bg-ocean text-white px-1.5 rounded font-bold">a / an</span> → <em>a bun, a tomato, an apple</em></li>
+              <li>• Plural: adds <span class="bg-ocean text-white px-1.5 rounded font-bold">-s / -es</span> → <em>two buns, three pickles</em></li>
+            </ul>
+          </div>
+
+          <!-- Uncountable -->
+          <div class="bg-emerald-50 rounded-3xl p-5 border-4 border-kelp">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-xl text-emerald-800">2. Uncountable Nouns 💧</h3>
+              <span class="text-2xl">🧀💵</span>
+            </div>
+            <p class="text-sm font-bold text-slate-700 mb-3">Liquids, food mass, money — <strong>NO a/an, NO plural -s!</strong></p>
+            <ul class="text-sm space-y-1.5 text-slate-700">
+              <li>• Say: <em>cheese, water, sauce, lettuce, money</em></li>
+              <li>• <strong>Container Hack:</strong> <em>a bottle of water, a jar of pickles, a slice of cheese</em></li>
+            </ul>
+          </div>
+
+          <!-- Some -->
+          <div class="bg-yellow-50 rounded-3xl p-5 border-4 border-sponge">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-xl text-amber-800">3. SOME (+)</h3>
+              <span class="text-2xl">➕🤝</span>
+            </div>
+            <p class="text-sm font-bold text-slate-700 mb-2">Used with plural countable & uncountable nouns:</p>
+            <ul class="text-sm space-y-1.5 text-slate-700">
+              <li>• <strong>Affirmative (+):</strong> We have <span class="hl-some">some</span> cheese and <span class="hl-some">some</span> buns.</li>
+              <li>• <strong>Secret Exception (Polite Offer/Request ?):</strong><br/>
+                <em>"Would you like <span class="hl-some">some</span> fries?"</em><br/>
+                <em>"Can I have <span class="hl-some">some</span> ketchup?"</em>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Any -->
+          <div class="bg-rose-50 rounded-3xl p-5 border-4 border-coral">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-xl text-rose-800">4. ANY (- / ?)</h3>
+              <span class="text-2xl">➖❓</span>
+            </div>
+            <p class="text-sm font-bold text-slate-700 mb-2">Used with plural countable & uncountable nouns:</p>
+            <ul class="text-sm space-y-1.5 text-slate-700">
+              <li>• <strong>Negative (-):</strong> We don't have <span class="hl-any">any</span> tomatoes!</li>
+              <li>• <strong>Normal Question (?):</strong> Do we have <span class="hl-any">any</span> water?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7: PRACTICE (4 Exercises!) -->
+    <section id="stage-7" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 7 • Practice (15 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Krusty Krab Training Camp! 💪</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Prove you really know the Secret Formula! Complete all 4 challenges.</p>
+          </div>
+          <button onclick="toggleStageTip(7)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-7" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip (True Understanding!)</p>
+          <p><strong>Exercise B</strong> is your anti-guessing weapon! Notice that after clicking <em>some</em> or <em>any</em>, the student must also tap <strong>WHY</strong>. That instantly shows if they're guessing or truly understanding the rule.</p>
+        </div>
+
+        <!-- Practice Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="showPracticeTab('exA')" id="tab-exA" class="practice-tab btn-pop bg-ocean text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">A. Fridge Sort</button>
+          <button onclick="showPracticeTab('exB')" id="tab-exB" class="practice-tab btn-pop bg-white text-oceanDark font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-ocean">B. Some/Any + WHY?</button>
+          <button onclick="showPracticeTab('exC')" id="tab-exC" class="practice-tab btn-pop bg-white text-oceanDark font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-ocean">C. Fix Squidward's Mistakes</button>
+          <button onclick="showPracticeTab('exD')" id="tab-exD" class="practice-tab btn-pop bg-white text-oceanDark font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border border-ocean">D. Bubble Bass's Order</button>
+        </div>
+
+        <!-- Exercise A: Krusty Krab Fridge Sort -->
+        <div id="exA" class="practice-panel">
+          <h3 class="font-display text-lg text-oceanDark mb-1">Exercise A: Sort the 12 Ingredients!</h3>
+          <p class="text-sm text-slate-600 mb-4">Click a word below, then click the correct bin: <strong>Countable</strong> or <strong>Uncountable</strong>.</p>
+          <div id="sortWordPool" class="flex flex-wrap gap-2 mb-5 bg-white p-4 rounded-2xl border-2 border-dashed border-ocean min-h-[70px]"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="placeInBin('countable')" class="bg-sky-50 hover:bg-sky-100 border-4 border-ocean rounded-2xl p-4 text-left transition">
+              <div class="font-display text-lg text-oceanDark mb-2 flex items-center justify-between">
+                <span>📦 Countable Bin</span>
+                <span id="countBinTotal" class="text-xs bg-ocean text-white px-2 py-0.5 rounded-full">0</span>
+              </div>
+              <div id="countableBin" class="flex flex-wrap gap-1.5 min-h-[48px]"></div>
+            </button>
+            <button onclick="placeInBin('uncountable')" class="bg-emerald-50 hover:bg-emerald-100 border-4 border-kelp rounded-2xl p-4 text-left transition">
+              <div class="font-display text-lg text-emerald-800 mb-2 flex items-center justify-between">
+                <span>💧 Uncountable Bin</span>
+                <span id="uncountBinTotal" class="text-xs bg-kelp text-white px-2 py-0.5 rounded-full">0</span>
+              </div>
+              <div id="uncountableBin" class="flex flex-wrap gap-1.5 min-h-[48px]"></div>
+            </button>
+          </div>
+          <div class="mt-3 text-right">
+            <button onclick="initSortGame()" class="text-xs font-bold text-oceanDark underline">↻ Reset Fridge Sort</button>
+          </div>
+        </div>
+
+        <!-- Exercise B: Some or Any? (Anti-Guessing Quiz) -->
+        <div id="exB" class="practice-panel hidden">
+          <h3 class="font-display text-lg text-oceanDark mb-1">Exercise B: Some or Any? (Anti-Guessing Quiz)</h3>
+          <p class="text-sm text-slate-600 mb-4">Step 1: Choose <strong>some</strong> or <strong>any</strong>. Step 2: Tell us <strong>WHY!</strong> (Watch out for polite traps!)</p>
+          <div id="someAnyQuizContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Exercise C: Fix Squidward's Mistakes -->
+        <div id="exC" class="practice-panel hidden">
+          <h3 class="font-display text-lg text-oceanDark mb-1">Exercise C: Fix Squidward's Mistakes! 🐙</h3>
+          <p class="text-sm text-slate-600 mb-4">Sleepy Squidward made 5 mistakes! Choose the best correction for each sentence.</p>
+          <div id="squidwardMistakesContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Exercise D: Bubble Bass's Crazy Order -->
+        <div id="exD" class="practice-panel hidden">
+          <h3 class="font-display text-lg text-oceanDark mb-1">Exercise D: Bubble Bass's Crazy Order!</h3>
+          <p class="text-sm text-slate-600 mb-4">Complete the dialogue using <strong>a</strong>, <strong>an</strong>, <strong>some</strong>, or <strong>any</strong>.</p>
+          <div class="bg-white rounded-2xl p-5 border-2 border-ocean space-y-3 text-sm sm:text-base">
+            <p><strong>Bubble Bass:</strong> I want <select data-ans="a" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> double Krabby Patty with <select data-ans="some" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> extra cheese!</p>
+            <p><strong>SpongeBob:</strong> Coming right up! Would you like <select data-ans="some" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> fries with that?</p>
+            <p><strong>Bubble Bass:</strong> Yes, please. And I don't want <select data-ans="any" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> onions! Do you have <select data-ans="any" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> pickles left?</p>
+            <p><strong>SpongeBob:</strong> Yes! And here is <select data-ans="an" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> apple for dessert — no, wait, it's <select data-ans="a" class="order-blank border-2 border-ocean rounded-lg px-2 py-0.5 font-bold bg-sky-50"><option value="">--</option><option>a</option><option>an</option><option>some</option><option>any</option></select> pineapple!</p>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button onclick="checkOrderDialogue()" class="btn-pop bg-sponge text-oceanDark font-display font-bold px-5 py-2.5 rounded-xl border-2 border-oceanDark">Check Bubble Bass's Order ✅</button>
+            <span id="orderFeedback" class="font-bold text-sm"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 8: SPEAKING -->
+    <section id="stage-8" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 8 • Speaking (5–7 min)</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Roleplay: Crazy Krusty Krab Shift! 🎭</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Spin the wheel to get a funny customer mood & kitchen stock — then act out the order!</p>
+          </div>
+          <button onclick="toggleStageTip(8)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-8" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip</p>
+          <p>Be the funny customer first! Keep the pace fast (60–90 seconds per round), then swap roles so the student asks <em>"Do you have any...?"</em> and <em>"Would you like some...?"</em></p>
+        </div>
+
+        <!-- Roleplay Spinner Card -->
+        <div class="bg-white rounded-3xl p-5 border-4 border-ocean text-center mb-5">
+          <button onclick="spinRoleplay()" class="btn-pop bg-sponge hover:bg-yellow-300 text-oceanDark font-display font-bold text-lg px-6 py-3 rounded-2xl border-2 border-oceanDark mb-4">
+            🎲 Spin a Crazy Scenario!
+          </button>
+          <div id="roleplayOutput" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200">
+              <p class="text-xs font-bold uppercase text-oceanDark">Customer Mood</p>
+              <p id="rpMood" class="font-display text-lg text-slate-800 mt-1">Tap Spin to start!</p>
+            </div>
+            <div class="bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-200">
+              <p class="text-xs font-bold uppercase text-emerald-700">We HAVE (some)</p>
+              <p id="rpHave" class="font-display text-lg text-slate-800 mt-1">—</p>
+            </div>
+            <div class="bg-rose-50 p-3 rounded-2xl border-2 border-rose-200">
+              <p class="text-xs font-bold uppercase text-coral">OUT OF STOCK (no/any)</p>
+              <p id="rpOut" class="font-display text-lg text-slate-800 mt-1">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentence Starters & Checklist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-4 border-2 border-sponge">
+            <h4 class="font-display text-base text-oceanDark mb-2">💬 Useful Sentence Starters</h4>
+            <ul class="text-sm space-y-1.5 text-slate-700">
+              <li>• "Do we have <strong>any</strong>...?"</li>
+              <li>• "We have <strong>some</strong>..., but we don't have <strong>any</strong>..."</li>
+              <li>• "Would you like <strong>some</strong>...?"</li>
+              <li>• "Can I have <strong>some</strong>...?"</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-kelp">
+            <h4 class="font-display text-base text-emerald-800 mb-2">✅ Speaking Checklist</h4>
+            <label class="flex items-center gap-2 text-sm mb-1.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-kelp"> I used <strong>some</strong> correctly</label>
+            <label class="flex items-center gap-2 text-sm mb-1.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-kelp"> I used <strong>any</strong> in a question or negative</label>
+            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-kelp"> I acted out the customer mood!</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9: HOMEWORK -->
+    <section id="stage-9" class="stage-section hidden">
+      <div class="bg-sand rounded-3xl p-5 sm:p-8 card-pop border-4 border-sponge">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-ocean text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Stage 9 • Homework</span>
+            <h2 class="text-2xl sm:text-3xl font-display text-oceanDark">Take-Home Mission! 🎒</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Send this mission to Telegram or Zoom chat in one click.</p>
+          </div>
+          <button onclick="toggleStageTip(9)" class="btn-pop bg-coral text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <span>💡</span> Teacher's Tip
+          </button>
+        </div>
+
+        <div id="tip-9" class="teacher-tip-box hidden rounded-2xl p-4 mb-5 text-sm text-slate-700">
+          <p class="font-display font-bold text-coral text-base mb-1">👩‍🏫 Teacher's Methodology Tip</p>
+          <p>For a teen who gets distracted easily, a <strong>voice note task</strong> (Task 2) takes under 45 seconds and forces real speaking instead of copy-pasting from a translator!</p>
+        </div>
+
+        <!-- Copyable Homework Card -->
+        <div id="homeworkText" class="bg-white rounded-3xl p-6 border-4 border-ocean space-y-4 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl">🍔</span>
+            <h3 class="font-display text-xl text-oceanDark">Bikini Bottom Homework (A1+)</h3>
+          </div>
+          <div>
+            <p class="font-bold text-coral text-sm uppercase">Task 1: Ultimate Burger or Fridge (Writing)</p>
+            <p class="text-slate-700 text-sm mt-1">Design your own crazy burger or dream fridge! Write <strong>6 sentences</strong> using: 2 countable nouns, 2 uncountable nouns, <em>some</em>, and <em>any</em>. (Bonus: add a container like <em>a bottle of</em> or <em>a jar of</em>!)</p>
+          </div>
+          <div>
+            <p class="font-bold text-oceanDark text-sm uppercase">Task 2: Voice Note to Patrick (Speaking)</p>
+            <p class="text-slate-700 text-sm mt-1">Record a 30–45 second voice note ordering food from Patrick. Use at least <strong>2 adjectives from our Warm-up</strong> (e.g., <em>angry, tired, excited about, scared of</em>) + <strong>some / any</strong>.</p>
+          </div>
+        </div>
+
+        <button onclick="copyHomework()" class="btn-pop bg-sponge hover:bg-yellow-300 text-oceanDark font-display font-bold px-6 py-3 rounded-2xl border-2 border-oceanDark flex items-center gap-2">
+          <span>📋</span> Copy Homework for Chat
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Prev / Next Navigation -->
+    <div class="flex items-center justify-between mt-7 gap-3">
+      <button id="prevBtn" onclick="changeStage(-1)" class="btn-pop bg-white text-oceanDark font-display font-bold px-5 py-2.5 rounded-2xl border-2 border-ocean disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Previous
+      </button>
+      <button id="nextBtn" onclick="changeStage(1)" class="btn-pop bg-sponge text-oceanDark font-display font-bold px-6 py-2.5 rounded-2xl border-2 border-oceanDark disabled:opacity-40 disabled:cursor-not-allowed">
+        Next Stage →
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // ---------- GLOBAL STATE ----------
+    const totalStages = 9;
+    let currentStage = 1;
+    let globalTeacherMode = false;
+    let xp = 0;
+    const completedStages = new Set();
+
+    const stageLabels = [
+      '1. Warm-up', '2. Lead-in', '3. Pre-reading', '4. Reading',
+      '5. Post-reading', '6. Grammar', '7. Practice', '8. Speaking', '9. Homework'
+    ];
+
+    // ---------- HELPERS ----------
+    function addXP(amount, msg = 'I\'m ready! +' + amount + ' XP') {
+      xp += amount;
+      document.getElementById('xpCount').textContent = xp;
+      showToast(msg, 'bg-sponge text-oceanDark border-oceanDark');
+    }
+
+    function showToast(message, styleClass = 'bg-oceanDark text-white border-sponge') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 rounded-2xl font-display font-bold text-sm shadow-lg border-2 ${styleClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 2200);
+    }
+
+    // Floating Bubbles Background
+    function initBubbles() {
+      const container = document.getElementById('bubblesContainer');
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = 16 + Math.random() * 44;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${8 + Math.random() * 12}s`;
+        b.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(b);
+      }
+    }
+
+    // ---------- NAVIGATION ----------
+    function renderStepper() {
+      const nav = document.getElementById('stepperNav');
+      nav.innerHTML = '';
+      stageLabels.forEach((label, idx) => {
+        const stageNum = idx + 1;
+        const isActive = stageNum === currentStage;
+        const btn = document.createElement('button');
+        btn.onclick = () => goToStage(stageNum);
+        btn.className = `whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold transition ${
+          isActive
+            ? 'bg-sponge text-oceanDark shadow'
+            : 'bg-white/20 text-white hover:bg-white/35'
+        }`;
+        btn.textContent = label;
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToStage(num) {
+      if (num < 1 || num > totalStages) return;
+      document.querySelectorAll('.stage-section').forEach(el => el.classList.add('hidden'));
+      const active = document.getElementById(`stage-${num}`);
+      active.classList.remove('hidden');
+      active.classList.add('stage-active');
+      currentStage = num;
+      completedStages.add(num);
+
+      const pct = Math.round((num / totalStages) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `Stage ${num} / ${totalStages}`;
+      document.getElementById('prevBtn').disabled = num === 1;
+      document.getElementById('nextBtn').disabled = num === totalStages;
+
+      renderStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStage(delta) {
+      goToStage(currentStage + delta);
+    }
+
+    // ---------- TEACHER TIPS ----------
+    function toggleGlobalTeacherMode() {
+      globalTeacherMode = !globalTeacherMode;
+      const btn = document.getElementById('globalTeacherToggle');
+      const label = document.getElementById('teacherModeLabel');
+      label.textContent = globalTeacherMode ? 'Teacher Tips: ON' : 'Teacher Tips: OFF';
+      btn.classList.toggle('bg-coral', globalTeacherMode);
+      btn.classList.toggle('text-white', globalTeacherMode);
+      btn.classList.toggle('bg-white', !globalTeacherMode);
+      btn.classList.toggle('text-oceanDark', !globalTeacherMode);
+
+      for (let i = 1; i <= totalStages; i++) {
+        const tip = document.getElementById(`tip-${i}`);
+        if (tip) tip.classList.toggle('hidden', !globalTeacherMode);
+      }
+    }
+
+    function toggleStageTip(stageNum) {
+      const tip = document.getElementById(`tip-${stageNum}`);
+      if (tip) tip.classList.toggle('hidden');
+    }
+
+    // ---------- STAGE 1: WARM-UP ----------
+    const warmupData = [
+      { char: 'Squidward 🐙', desc: 'He hates customers and wants to sleep.', options: ['bored & tired', 'excited about work', 'helpful & kind'], ans: 'bored & tired' },
+      { char: 'Sandy 🐿️', desc: 'She builds rockets and wins karate fights.', options: ['bad at science', 'intelligent & good at karate', 'scared of water'], ans: 'intelligent & good at karate' },
+      { char: 'SpongeBob 🧽', desc: 'He smiles at everyone and loves flipping patties!', options: ['angry & sad', 'friendly & excited about cooking', 'worried about money'], ans: 'friendly & excited about cooking' },
+      { char: 'Plankton 🦠', desc: 'He tries to steal the formula 100 times and fails.', options: ['bad at stealing', 'good at sharing', 'kind & helpful'], ans: 'bad at stealing' },
+      { char: 'Mr. Krabs 🦀', desc: 'He checks his cash register every 5 seconds.', options: ['bored of coins', 'worried about money', 'scared of food'], ans: 'worried about money' },
+      { char: 'Patrick ⭐', desc: 'He tells silly jokes and shares his ice cream.', options: ['funny & kind', 'angry & intelligent', 'tired of sleeping'], ans: 'funny & kind' },
+    ];
+
+    function initWarmup() {
+      const grid = document.getElementById('warmupMatchGrid');
+      grid.innerHTML = '';
+      warmupData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm';
+        card.innerHTML = `
+          <div class="font-display text-lg text-oceanDark">${item.char}</div>
+          <p class="text-xs text-slate-500 mb-3">${item.desc}</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${item.options.map(opt => `
+              <button onclick="checkWarmup(this, ${idx}, '${opt}')" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border-2 border-slate-200 hover:border-ocean transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="w-fb-${idx}" class="text-xs font-bold mt-2 h-4"></p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function checkWarmup(btn, idx, chosen) {
+      const fb = document.getElementById(`w-fb-${idx}`);
+      const isRight = chosen === warmupData[idx].ans;
+      if (isRight) {
+        btn.className = 'text-xs font-bold px-2.5 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-800';
+        fb.textContent = '✅ Tartar sauce, nice job!';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        addXP(5, 'Spot on! +5 XP');
+      } else {
+        btn.className = 'text-xs font-bold px-2.5 py-1.5 rounded-lg border-2 border-coral bg-red-50 text-coral';
+        fb.textContent = '❌ Barnacles! Try another vibe!';
+        fb.className = 'text-xs font-bold mt-2 text-coral';
+      }
+    }
+
+    // ---------- STAGE 2: LEAD-IN ----------
+    const leadInData = [
+      { q: '1. Look at the tomatoes 🍅🍅🍅. Can you count them 1, 2, 3?', opts: ['Yes, easily!', 'No, it\'s impossible!'], ans: 'Yes, easily!' },
+      { q: '2. What about water 💧 and ketchup 🧴? Can you say "two waters"?', opts: ['No! You need a bottle.', 'Yes, totally!'], ans: 'No! You need a bottle.' },
+      { q: '3. Mr. Krabs loves money 💵. Is the word "money" countable in English?', opts: ['Yes (one money)', 'No! You count coins/dollars.'], ans: 'No! You count coins/dollars.' }
+    ];
+
+    function initLeadIn() {
+      const wrap = document.getElementById('leadInQuestions');
+      wrap.innerHTML = '';
+      leadInData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-2xl p-4 border-2 border-ocean flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        div.innerHTML = `
+          <p class="font-bold text-slate-800 text-sm sm:text-base">${item.q}</p>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            ${item.opts.map(o => `<button onclick="checkLeadIn(this, ${idx}, '${o.replace(/'/g, "\\'")}')" class="btn-pop text-xs font-bold px-3.5 py-2 rounded-xl bg-sky-50 border-2 border-ocean text-oceanDark">${o}</button>`).join('')}
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function checkLeadIn(btn, idx, choice) {
+      if (choice === leadInData[idx].ans) {
+        btn.className = 'btn-pop text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-800';
+        addXP(5, 'Genius detective! +5 XP');
+      } else {
+        btn.className = 'btn-pop text-xs font-bold px-3.5 py-2 rounded-xl bg-red-100 border-2 border-coral text-coral';
+        showToast('Barnacles! Think again!', 'bg-coral text-white border-white');
+      }
+    }
+
+    // ---------- STAGE 3: PRE-READING MATCH ----------
+    const vocabPairs = [
+      { id: 1, word: 'bun', def: '🍞 Bread for a burger' },
+      { id: 2, word: 'pickle', def: '🥒 Sour green slice' },
+      { id: 3, word: 'cheese', def: '🧀 Yellow dairy slice' },
+      { id: 4, word: 'ketchup', def: '🧴 Red tomato sauce' },
+      { id: 5, word: 'lettuce', def: '🥬 Green crunchy leaf' },
+      { id: 6, word: 'secret sauce', def: '✨ Special Krabby dressing' },
+      { id: 7, word: 'a jar of pickles', def: '🫙 Container of pickles' },
+      { id: 8, word: 'a bottle of water', def: '🍼 Container of water' },
+    ];
+    let selectedWordId = null;
+    let matchedCount = 0;
+
+    function initVocabMatch() {
+      selectedWordId = null;
+      matchedCount = 0;
+      document.getElementById('matchScore').textContent = '0';
+      const wCol = document.getElementById('matchWordsCol');
+      const dCol = document.getElementById('matchDefsCol');
+      wCol.innerHTML = '';
+      dCol.innerHTML = '';
+
+      const shuffledDefs = [...vocabPairs].sort(() => Math.random() - 0.5);
+      vocabPairs.forEach(p => {
+        const b = document.createElement('button');
+        b.id = `vw-${p.id}`;
+        b.textContent = p.word;
+        b.className = 'btn-pop bg-white hover:bg-yellow-50 border-2 border-ocean rounded-xl p-3 text-sm font-bold text-oceanDark';
+        b.onclick = () => selectMatchWord(p.id);
+        wCol.appendChild(b);
+      });
+      shuffledDefs.forEach(p => {
+        const b = document.createElement('button');
+        b.id = `vd-${p.id}`;
+        b.textContent = p.def;
+        b.className = 'btn-pop bg-white hover:bg-sky-50 border-2 border-slate-300 rounded-xl p-3 text-xs sm:text-sm font-bold text-slate-700';
+        b.onclick = () => selectMatchDef(p.id);
+        dCol.appendChild(b);
+      });
+    }
+
+    function selectMatchWord(id) {
+      document.querySelectorAll('[id^="vw-"]').forEach(el => {
+        if (!el.disabled) el.classList.remove('bg-sponge', 'border-oceanDark');
+      });
+      selectedWordId = id;
+      const el = document.getElementById(`vw-${id}`);
+      el.classList.add('bg-sponge', 'border-oceanDark');
+    }
+
+    function selectMatchDef(id) {
+      if (!selectedWordId) {
+        showToast('Pick a word on the left first!', 'bg-oceanDark text-white');
+        return;
+      }
+      if (selectedWordId === id) {
+        const wEl = document.getElementById(`vw-${id}`);
+        const dEl = document.getElementById(`vd-${id}`);
+        wEl.disabled = true;
+        dEl.disabled = true;
+        wEl.className = 'bg-emerald-100 border-2 border-emerald-500 rounded-xl p-3 text-sm font-bold text-emerald-800 opacity-80';
+        dEl.className = 'bg-emerald-100 border-2 border-emerald-500 rounded-xl p-3 text-xs sm:text-sm font-bold text-emerald-800 opacity-80';
+        matchedCount++;
+        document.getElementById('matchScore').textContent = matchedCount;
+        selectedWordId = null;
+        addXP(5, 'Matched! +5 XP');
+      } else {
+        showToast('Barnacles! Not a match!', 'bg-coral text-white border-white');
+      }
+    }
+
+    // ---------- STAGE 4: READING HIGHLIGHTS ----------
+    let hlActive = false;
+    function toggleReadingHighlights() {
+      hlActive = !hlActive;
+      const btn = document.getElementById('hlToggleBtn');
+      btn.textContent = hlActive ? '✨ Highlight Grammar: ON' : '✨ Highlight Grammar: OFF';
+      document.querySelectorAll('#readingText [data-hl]').forEach(el => {
+        const type = el.getAttribute('data-hl');
+        el.className = hlActive ? `hl-${type}` : '';
+      });
+    }
+
+    // ---------- STAGE 5: POST-READING ----------
+    const tfData = [
+      { s: '1. Bubble Bass wants 10 Krabby Patties.', ans: 'True', clue: 'Mr. Krabs says "He wants ten Krabby Patties right now!"' },
+      { s: '2. They have a lot of cheese in the fridge.', ans: 'False', clue: 'SpongeBob says "we don\'t have any cheese!"' },
+      { s: '3. There is plenty of water in the kitchen.', ans: 'False', clue: 'SpongeBob says "there isn\'t any water in the kitchen".' },
+      { s: '4. Bubble Bass loves kelp juice.', ans: 'Doesn\'t Say', clue: 'The story doesn\'t tell us if he loves it!' }
+    ];
+    const whoData = [
+      { quote: '"I\'m worried about my money!"', ans: 'Mr. Krabs' },
+      { quote: '"Can I have some coffee first?"', ans: 'Squidward' },
+      { quote: '"We have a big jar of pickles!"', ans: 'SpongeBob' }
+    ];
+
+    function initPostReading() {
+      const tfWrap = document.getElementById('postReadingTF');
+      tfWrap.innerHTML = '';
+      tfData.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'bg-white rounded-2xl p-4 border-2 border-sky-200';
+        row.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="font-bold text-sm sm:text-base">${item.s}</span>
+            <div class="flex gap-1.5">
+              ${['True', 'False', 'Doesn\'t Say'].map(opt => `
+                <button onclick="checkTF(${i}, '${opt.replace(/'/g, "\\'")}')" class="btn-pop text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-50 border border-ocean text-oceanDark">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+          <p id="tf-clue-${i}" class="text-xs font-bold mt-2 hidden"></p>
+        `;
+        tfWrap.appendChild(row);
+      });
+
+      const whoWrap = document.getElementById('whoSaidIt');
+      whoWrap.innerHTML = '';
+      whoData.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 border-2 border-sponge text-center';
+        card.innerHTML = `
+          <p class="font-bold text-sm text-slate-800 mb-3 italic">${item.quote}</p>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            ${['SpongeBob', 'Squidward', 'Mr. Krabs'].map(name => `
+              <button onclick="checkWho(this, ${i}, '${name}')" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-sponge border border-slate-300">${name}</button>
+            `).join('')}
+          </div>
+        `;
+        whoWrap.appendChild(card);
+      });
+    }
+
+    function checkTF(idx, chosen) {
+      const clueEl = document.getElementById(`tf-clue-${idx}`);
+      clueEl.classList.remove('hidden');
+      if (chosen === tfData[idx].ans) {
+        clueEl.className = 'text-xs font-bold mt-2 text-emerald-700';
+        clueEl.textContent = `✅ Correct! Proof: ${tfData[idx].clue}`;
+        addXP(5, 'Great proof! +5 XP');
+      } else {
+        clueEl.className = 'text-xs font-bold mt-2 text-coral';
+        clueEl.textContent = '❌ Barnacles! Check the story again!';
+      }
+    }
+
+    function checkWho(btn, idx, chosen) {
+      if (chosen === whoData[idx].ans) {
+        btn.className = 'text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-100 border-2 border-emerald-500 text-emerald-800';
+        addXP(5, 'Spot on! +5 XP');
+      } else {
+        btn.className = 'text-xs font-bold px-2.5 py-1.5 rounded-lg bg-red-100 border-2 border-coral text-coral';
+      }
+    }
+
+    // ---------- STAGE 7: PRACTICE TABS ----------
+    function showPracticeTab(tabId) {
+      document.querySelectorAll('.practice-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.practice-tab').forEach(b => {
+        b.classList.remove('bg-ocean', 'text-white');
+        b.classList.add('bg-white', 'text-oceanDark', 'border', 'border-ocean');
+      });
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      activeBtn.classList.add('bg-ocean', 'text-white');
+      activeBtn.classList.remove('bg-white', 'text-oceanDark', 'border', 'border-ocean');
+    }
+
+    // Exercise A: Fridge Sort
+    const sortWords = [
+      { w: 'buns', type: 'countable' }, { w: 'cheese', type: 'uncountable' },
+      { w: 'ketchup', type: 'uncountable' }, { w: 'pickles', type: 'countable' },
+      { w: 'tomatoes', type: 'countable' }, { w: 'water', type: 'uncountable' },
+      { w: 'fries', type: 'countable' }, { w: 'money', type: 'uncountable' },
+      { w: 'lettuce', type: 'uncountable' }, { w: 'salt', type: 'uncountable' },
+      { w: 'patties', type: 'countable' }, { w: 'juice', type: 'uncountable' },
+    ];
+    let activeSortWord = null;
+
+    function initSortGame() {
+      activeSortWord = null;
+      const pool = document.getElementById('sortWordPool');
+      pool.innerHTML = '';
+      document.getElementById('countableBin').innerHTML = '';
+      document.getElementById('uncountableBin').innerHTML = '';
+      document.getElementById('countBinTotal').textContent = '0';
+      document.getElementById('uncountBinTotal').textContent = '0';
+
+      [...sortWords].sort(() => Math.random() - 0.5).forEach(item => {
+        const b = document.createElement('button');
+        b.textContent = item.w;
+        b.dataset.type = item.type;
+        b.className = 'btn-pop bg-sky-50 hover:bg-sponge border-2 border-ocean rounded-xl px-3 py-1.5 text-sm font-bold text-oceanDark';
+        b.onclick = () => {
+          document.querySelectorAll('#sortWordPool button').forEach(x => x.classList.remove('bg-sponge', 'border-oceanDark'));
+          b.classList.add('bg-sponge', 'border-oceanDark');
+          activeSortWord = b;
+        };
+        pool.appendChild(b);
+      });
+    }
+
+    function placeInBin(binType) {
+      if (!activeSortWord) {
+        showToast('Click a food word first!', 'bg-oceanDark text-white');
+        return;
+      }
+      if (activeSortWord.dataset.type === binType) {
+        const tag = document.createElement('span');
+        tag.textContent = activeSortWord.textContent;
+        tag.className = 'bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm';
+        document.getElementById(binType === 'countable' ? 'countableBin' : 'uncountableBin').appendChild(tag);
+        activeSortWord.remove();
+        activeSortWord = null;
+
+        document.getElementById('countBinTotal').textContent = document.getElementById('countableBin').children.length;
+        document.getElementById('uncountBinTotal').textContent = document.getElementById('uncountableBin').children.length;
+        addXP(5, 'Sorted! +5 XP');
+      } else {
+        showToast('Barnacles! Wrong bin!', 'bg-coral text-white border-white');
+      }
+    }
+
+    // Exercise B: Some or Any? (Anti-Guessing Quiz)
+    const someAnyItems = [
+      { s: 'We have ___ fresh tomatoes.', ans: 'some', why: 'Affirmative (+)' },
+      { s: 'Do we have ___ ketchup?', ans: 'any', why: 'Normal Question (?)' },
+      { s: 'There isn\'t ___ cheese left!', ans: 'any', why: 'Negative (-)' },
+      { s: 'Would you like ___ kelp juice?', ans: 'some', why: 'Polite Offer' },
+      { s: 'Can I have ___ fries, please?', ans: 'some', why: 'Polite Request' },
+      { s: 'Mr. Krabs doesn\'t have ___ time.', ans: 'any', why: 'Negative (-)' },
+      { s: 'SpongeBob bought ___ buns.', ans: 'some', why: 'Affirmative (+)' },
+      { s: 'Are there ___ pickles in the jar?', ans: 'any', why: 'Normal Question (?)' },
+      { s: 'I need ___ water after karate!', ans: 'some', why: 'Affirmative (+)' },
+      { s: 'We don\'t need ___ onions.', ans: 'any', why: 'Negative (-)' },
+    ];
+    const whyOptions = ['Affirmative (+)', 'Negative (-)', 'Normal Question (?)', 'Polite Offer', 'Polite Request'];
+
+    function initSomeAnyQuiz() {
+      const wrap = document.getElementById('someAnyQuizContainer');
+      wrap.innerHTML = '';
+      someAnyItems.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 border-2 border-sky-200';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-bold text-sm sm:text-base">${i + 1}. ${item.s.replace('___', '<span id="sa-blank-'+i+'" class="inline-block min-w-[52px] text-center border-b-2 border-oceanDark text-oceanDark">___</span>')}</p>
+            <div class="flex gap-2">
+              <button onclick="pickSomeAny(${i}, 'some')" class="btn-pop text-xs font-bold px-3.5 py-1.5 rounded-xl bg-sponge border border-oceanDark text-oceanDark">some</button>
+              <button onclick="pickSomeAny(${i}, 'any')" class="btn-pop text-xs font-bold px-3.5 py-1.5 rounded-xl bg-coral border border-rose-700 text-white">any</button>
+            </div>
+          </div>
+          <div id="sa-why-wrap-${i}" class="hidden mt-3 pt-3 border-t border-slate-100">
+            <p class="text-xs font-bold text-oceanDark mb-1.5">Now prove it! WHY?</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${whyOptions.map(w => `<button onclick="pickWhy(${i}, '${w}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 border border-slate-300">${w}</button>`).join('')}
+            </div>
+            <p id="sa-fb-${i}" class="text-xs font-bold mt-2"></p>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function pickSomeAny(i, word) {
+      const blank = document.getElementById(`sa-blank-${i}`);
+      blank.textContent = word;
+      if (word === someAnyItems[i].ans) {
+        blank.className = 'inline-block min-w-[52px] text-center bg-emerald-100 text-emerald-800 px-1.5 rounded font-extrabold';
+        document.getElementById(`sa-why-wrap-${i}`).classList.remove('hidden');
+      } else {
+        blank.className = 'inline-block min-w-[52px] text-center bg-red-100 text-coral px-1.5 rounded font-extrabold';
+        showToast('Barnacles! Try the other word!', 'bg-coral text-white border-white');
+      }
+    }
+
+    function pickWhy(i, why) {
+      const fb = document.getElementById(`sa-fb-${i}`);
+      if (why === someAnyItems[i].why) {
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        fb.textContent = '✅ BOOM! You REALLY understand the rule!';
+        addXP(10, 'True mastery! +10 XP');
+      } else {
+        fb.className = 'text-xs font-bold mt-2 text-coral';
+        fb.textContent = '❌ Close! Look at whether it\'s +, -, ?, or a polite offer/request.';
+      }
+    }
+
+    // Exercise C: Fix Squidward's Mistakes
+    const squidwardMistakes = [
+      { bad: 'We need a cheese.', opts: ['We need some cheese.', 'We need cheeses.'], ans: 'We need some cheese.', exp: 'Cheese is uncountable — no "a"!' },
+      { bad: 'Do we have some pickles?', opts: ['Do we have any pickles?', 'Do we have a pickles?'], ans: 'Do we have any pickles?', exp: 'Normal questions use "any"!' },
+      { bad: 'There aren\'t some tomatoes.', opts: ['There aren\'t any tomatoes.', 'There aren\'t a tomatoes.'], ans: 'There aren\'t any tomatoes.', exp: 'Negative sentences use "any"!' },
+      { bad: 'I want two waters.', opts: ['I want two bottles of water.', 'I want two water.'], ans: 'I want two bottles of water.', exp: 'Use a container for liquids!' },
+      { bad: 'Can I have any ketchup?', opts: ['Can I have some ketchup?', 'Can I have a ketchup?'], ans: 'Can I have some ketchup?', exp: 'Polite requests use "some"!' },
+    ];
+
+    function initSquidward() {
+      const wrap = document.getElementById('squidwardMistakesContainer');
+      wrap.innerHTML = '';
+      squidwardMistakes.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-2xl p-4 border-2 border-coral/50';
+        div.innerHTML = `
+          <p class="font-bold text-sm text-coral line-through mb-2">🐙 "${item.bad}"</p>
+          <div class="flex flex-wrap gap-2">
+            ${item.opts.map(o => `<button onclick="checkSquidward(${i}, '${o.replace(/'/g, "\\'")}')" class="btn-pop text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 border border-ocean text-oceanDark">${o}</button>`).join('')}
+          </div>
+          <p id="sq-fb-${i}" class="text-xs font-bold mt-2"></p>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function checkSquidward(i, chosen) {
+      const fb = document.getElementById(`sq-fb-${i}`);
+      if (chosen === squidwardMistakes[i].ans) {
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        fb.textContent = `✅ Fixed! ${squidwardMistakes[i].exp}`;
+        addXP(5, 'Squidward saved! +5 XP');
+      } else {
+        fb.className = 'text-xs font-bold mt-2 text-coral';
+        fb.textContent = '❌ Still broken! Try the other fix.';
+      }
+    }
+
+    // Exercise D: Check Bubble Bass's Order
+    function checkOrderDialogue() {
+      const selects = document.querySelectorAll('.order-blank');
+      let correct = 0;
+      selects.forEach(sel => {
+        if (sel.value === sel.dataset.ans) {
+          sel.className = 'order-blank border-2 border-emerald-500 rounded-lg px-2 py-0.5 font-bold bg-emerald-100 text-emerald-900';
+          correct++;
+        } else {
+          sel.className = 'order-blank border-2 border-coral rounded-lg px-2 py-0.5 font-bold bg-red-100 text-coral';
+        }
+      });
+      const fb = document.getElementById('orderFeedback');
+      fb.textContent = `${correct} / ${selects.length} correct!`;
+      fb.className = correct === selects.length ? 'font-bold text-sm text-emerald-700' : 'font-bold text-sm text-coral';
+      if (correct === selects.length) addXP(20, 'ORDER COMPLETE! +20 XP');
+    }
+
+    // ---------- STAGE 8: ROLEPLAY SPINNER ----------
+    const rpMoods = ['😡 Angry Bubble Bass', '😴 Tired Squidward', '🤩 Excited SpongeBob', '😨 Customer scared of pickles', '🤑 Worried Mr. Krabs'];
+    const rpHaves = ['buns & cheese', 'fries & kelp juice', 'ketchup & lettuce', 'pickles & water'];
+    const rpOuts = ['tomatoes', 'cheese', 'secret sauce', 'buns', 'pickles'];
+
+    function spinRoleplay() {
+      document.getElementById('rpMood').textContent = rpMoods[Math.floor(Math.random() * rpMoods.length)];
+      document.getElementById('rpHave').textContent = rpHaves[Math.floor(Math.random() * rpHaves.length)];
+      document.getElementById('rpOut').textContent = rpOuts[Math.floor(Math.random() * rpOuts.length)];
+      showToast('New scenario ready! Action! 🎬', 'bg-sponge text-oceanDark border-oceanDark');
+    }
+
+    // ---------- STAGE 9: COPY HOMEWORK ----------
+    function copyHomework() {
+      const text = document.getElementById('homeworkText').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Homework copied to clipboard!', 'bg-emerald-600 text-white border-white');
+      } catch (e) {
+        showToast('Please copy manually.', 'bg-coral text-white');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- BOOT ----------
+    window.onload = () => {
+      initBubbles();
+      initWarmup();
+      initLeadIn();
+      initVocabMatch();
+      initPostReading();
+      initSortGame();
+      initSomeAnyQuiz();
+      initSquidward();
+      goToStage(1);
+    };
+  </script>
+</body>
+</html>
